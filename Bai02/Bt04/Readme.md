@@ -2,7 +2,7 @@
 # Bài 02 - Bt04: MultiScreenApp (Phòng trưng bày nhạc cụ dân tộc)
 
 ## Link ứng dụng Expo
-https://snack.expo.dev/@tenban/multiscreenapp
+https://snack.expo.dev/@tienprosieucap/multiscreenapp
 
 ## Giới thiệu
 MultiScreenApp giới thiệu 8 nhạc cụ dân tộc Việt Nam, chia thành 3 nhóm: dây, hơi và gõ.
