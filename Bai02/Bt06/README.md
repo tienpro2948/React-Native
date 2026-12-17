@@ -19,52 +19,77 @@
 | Chọn ngày thì danh sách đổi | `useState` trong `App` |
 | Thông báo khi ngày không có lịch | `EmptyState` |
 
-## 3. Các component
+## 3. Code các component
 
-Toàn bộ code nằm trong `App.js`. Mỗi component bên dưới gồm hàm và phần `StyleSheet` tương ứng.
+Toàn bộ code nằm trong [App.js](App.js), theo thứ tự: `Header`, `DayStrip`, `ClassCard`, `EmptyState`, `App`. Mỗi component có phần `StyleSheet` riêng ngay bên dưới.
 
 ### 3.1 Header
-- **Chức năng:** hiển thị tên ứng dụng và tên sinh viên.
-- **Code:** (copy hàm `Header` và `headerStyles` từ App.js)
-- **Thay đổi giao diện:** nền xanh đen, bo góc dưới, gạch highlight vàng, tên sinh viên có icon.
-
-![Header: trước và sau](images/header.png)
+Hiển thị tên ứng dụng và tên sinh viên.
+```js
+<View style={headerStyles.wrap}>
+  <Text style={headerStyles.appName}>{appName}</Text>
+  <View style={headerStyles.highlight} />
+  <Text style={headerStyles.student}>✏️ Sinh viên: {studentName}</Text>
+</View>
+```
 
 ### 3.2 DayStrip
-- **Chức năng:** hiển thị 7 ngày theo hàng ngang, chạm vào ngày để đổi danh sách lịch.
-- **Code:** (copy hàm `DayStrip` và `dayStripStyles` từ App.js)
-- **Thay đổi giao diện:** ô viền nét đứt, ngày đang chọn màu đỏ san hô và nghiêng -3 độ như con tem, có chấm nhỏ đánh dấu hôm nay.
-
-![DayStrip: trước và sau](images/daystrip.png)
+Hiển thị 7 ngày theo hàng ngang. Chạm vào ngày để đổi danh sách lịch.
+```js
+<TouchableOpacity
+  onPress={() => onSelect(i)}
+  style={[dayStripStyles.day, active && dayStripStyles.dayActive]}
+>
+```
 
 ### 3.3 ClassCard
-- **Chức năng:** thẻ hiển thị tên môn, giờ học, phòng và giảng viên, màu theo môn.
-- **Code:** (copy hàm `ClassCard` và `cardStyles` từ App.js)
-- **Thay đổi giao diện:** vạch màu theo môn, chip giờ học, đổ bóng, thẻ nghiêng xen kẽ trái phải, băng keo vàng trang trí.
-
-![ClassCard: trước và sau](images/card.png)
+Thẻ hiển thị môn, giờ, phòng và giảng viên. Màu theo môn lấy từ `item.color`.
+```js
+<View style={[cardStyles.card, { transform: [{ rotate: tilt }] }]}>
+  <View style={[cardStyles.stripe, { backgroundColor: item.color }]} />
+  ...
+</View>
+```
 
 ### 3.4 EmptyState
-- **Chức năng:** thông báo khi ngày được chọn không có lịch học.
-- **Code:** (copy hàm `EmptyState` và `emptyStyles` từ App.js)
-- **Thay đổi giao diện:** từ dòng chữ đơn thành khung nét đứt, icon 🌿 và lời nhắc chọn ngày khác.
-
-![EmptyState: trước và sau](images/empty.png)
+Thông báo khi ngày được chọn không có lịch.
+```js
+<View style={emptyStyles.box}>
+  <Text style={emptyStyles.emoji}>🌿</Text>
+  <Text style={emptyStyles.title}>{dayName} không có lịch học</Text>
+  ...
+</View>
+```
 
 ### 3.5 App
-- **Chức năng:** ghép các component, lưu ngày đang chọn bằng `useState`, hiển thị danh sách bằng `FlatList`.
-- **Code:** (copy hàm `App` và `appStyles` từ App.js)
-- **Thay đổi giao diện:** thêm tiêu đề ngày kèm số môn học, nền giấy kem, khoảng cách giữa các phần.
+Lưu ngày đang chọn bằng `useState`, lọc lịch theo ngày và hiển thị bằng `FlatList`.
+```js
+const [selected, setSelected] = useState(todayIndex);
+const classes = SCHEDULE[selected] ?? [];
+```
 
-![App: trước và sau](images/app.png)
+## 4. Thay đổi giao diện
 
-## 4. Kết quả
+| Trước (chỉ đổi bảng màu) | Sau (hoàn thiện) |
+|---|---|
+| ![Trước](images/truoc.png) | ![Sau](images/sau-thu2.png) |
+
+Bản trước chỉ thay đổi `COLORS` trong App.js:
+- Nền từ trắng sang kem, thẻ từ trắng sang kem nhạt.
+- Chữ từ đen sang xanh đen.
+- Nút đang chọn từ xanh dương sang đỏ san hô.
+- Viền từ xám sang be.
+- Băng keo từ trong suốt sang vàng.
+
+Thẻ nghiêng, đổ bóng và vạch màu theo môn vẫn giữ nguyên ở cả hai bản.
+
+## 5. Kết quả
 
 | Thứ Hai (có 5 môn) | Thứ Tư (không có lịch) |
 |---|---|
-| ![Thứ Hai](images/ketqua-thu2.png) | ![Thứ Tư](images/ketqua-thu4.png) |
+| ![Thứ Hai](images/sau-thu2.png) | ![Thứ Tư](images/sau-thu4.png) |
 
-## 5. Cách chạy
+## 6. Cách chạy
 
 **Cách 1: Xem trên Expo Snack (không cần cài đặt)**
 1. Mở link Expo ở phần đầu.
@@ -80,6 +105,6 @@ npx expo start
 
 Quét mã QR bằng Expo Go. Nếu không quét được, chạy `npx expo start --tunnel`.
 
-## 6. Công nghệ
+## 7. Công nghệ
 - React Native, Expo
 - JavaScript (Hooks: `useState`, `useMemo`)
