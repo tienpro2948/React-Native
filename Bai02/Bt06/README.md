@@ -2,7 +2,7 @@
 
 - **Sinh viên:** Nguyễn Trần Nhật Tiến
 - **Bài tập:** Bt06 – Bài 2: Xây dựng giao diện ứng dụng với React Native
-- **Link ứng dụng Expo:** https://snack.expo.dev/@<username>/ScheduleApp
+- **Link ứng dụng Expo:** https://snack.expo.dev/@tienprosieucap/scheduleapp
 
 ## 1. Ý tưởng phong cách
 
