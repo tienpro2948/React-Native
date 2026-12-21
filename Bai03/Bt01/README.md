@@ -2,7 +2,7 @@
 # Bài thực hành 01 – AllertApp 🚀
 
 ## 1. Link Expo
-DÁN_LINK_SNACK_VÀO_ĐÂY
+https://snack.expo.dev/@tienprosieucap/allertapp
 
 ## 2. Component và sự thay đổi giao diện
 
